@@ -1,0 +1,43 @@
+<aside [class.open]="isOpen()">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">
+        <span class="icon-inner">🎓</span>
+      </div>
+      <div class="logo-text">
+        <h2>Nexus Edu</h2>
+        <span class="subtitle">Inclusivo</span>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <ul class="menu-list">
+      <li *ngFor="let item of menuItems">
+        <a [routerLink]="item.path" routerLinkActive="active" (click)="closeOnMobile()">
+          <span class="menu-icon">{{ item.icon }}</span>
+          <span class="label">{{ item.label }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-profile">
+      <div class="user-avatar">
+        <img src="https://i.pravatar.cc/150?u=ana" alt="Profª Ana Silva">
+      </div>
+      <div class="user-info">
+        <span class="user-name">Profª Ana Silva</span>
+        <span class="user-grade">4º Ano A</span>
+      </div>
+    </div>
+    
+    <button class="footer-btn logout-btn" (click)="logout()">
+      🚪 Sair do Sistema
+    </button>
+  </div>
+</aside>
+
+<div class="overlay" *ngIf="isOpen()" (click)="toggle()"></div>
+<button class="menu-btn" (click)="toggle()">☰</button>
