@@ -1,0 +1,9 @@
+<div class="alert-toast" *ngIf="alert(); let a" [class]="a.type">
+  <span class="icon" [ngSwitch]="a.type">
+    <span *ngSwitchCase="'success'">✅</span>
+    <span *ngSwitchCase="'error'">❌</span>
+    <span *ngSwitchCase="'warning'">⚠️</span>
+  </span>
+  <p>{{ a.message }}</p>
+  <button class="close" (click)="clear()">✕</button>
+</div>

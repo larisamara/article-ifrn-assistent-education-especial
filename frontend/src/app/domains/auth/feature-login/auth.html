@@ -1,0 +1,71 @@
+<div class="landing-container">
+  <app-alert-toast></app-alert-toast>
+  
+  <div class="hero-section">
+    <div class="slogan-column">
+      <div class="logo">🎓 EduConnect</div>
+      <h1>Suporte pedagógico e a gestão de sala de aula <br><span>para alunos com necessidades educacionais especiais e altas habilidades</span></h1>
+      <p>Uma plataforma completa desenvolvida para auxiliar professores e gestores no acompanhamento individualizado, reduzindo a carga mental e potencializando o desenvolvimento de cada estudante.</p>
+      
+      <div class="features-mini">
+        <div class="f-item">✨ Planos de Atendimento Individuais (PEI)</div>
+        <div class="f-item">📊 Dashboard de Carga Mental</div>
+        <div class="f-item">🔔 Alertas de Frequência e Bem-estar</div>
+      </div>
+    </div>
+
+    <div class="auth-column">
+      <!-- Seletor de Modo (Login vs Cadastro) -->
+      <div class="mode-selector" *ngIf="mode() !== 'recovery'">
+        <button [class.active]="mode() === 'login'" (click)="setMode('login')">Entrar</button>
+        <button [class.active]="mode() === 'register'" (click)="setMode('register')">Cadastrar</button>
+      </div>
+
+      <div class="auth-card soft-card">
+        <h2 *ngIf="mode() === 'login'">Acessar sua conta</h2>
+        <h2 *ngIf="mode() === 'register'">Começar agora</h2>
+        <h2 *ngIf="mode() === 'recovery'">Recuperar senha</h2>
+
+        <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
+          
+          <div class="form-group" *ngIf="mode() !== 'recovery'">
+            <label>E-mail</label>
+            <input type="email" formControlName="email" placeholder="seu@email.com">
+          </div>
+
+          <div class="form-group" *ngIf="mode() === 'login' || mode() === 'register'">
+            <label>Senha</label>
+            <input type="password" formControlName="password" placeholder="••••••••">
+          </div>
+
+          <div class="form-group" *ngIf="mode() === 'register'">
+            <label>Nome Completo</label>
+            <input type="text" placeholder="Seu nome">
+          </div>
+
+          <div class="form-group" *ngIf="mode() === 'recovery'">
+            <label>Informe seu e-mail cadastrado</label>
+            <input type="email" formControlName="email" placeholder="seu@email.com">
+            <p class="helper">Enviaremos um link de redefinição para este e-mail.</p>
+          </div>
+
+          <button type="submit" class="btn-primary full-width" [disabled]="loading()">
+            {{ loading() ? 'Processando...' : (mode() === 'login' ? 'Entrar' : mode() === 'register' ? 'Criar Conta Gratuitamente' : 'Enviar Link') }}
+          </button>
+        </form>
+
+        <div class="divider"><span>ou</span></div>
+
+        <button class="btn-google" (click)="loginGoogle()">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Logo.svg" alt="G">
+          Continuar com Google
+        </button>
+
+        <div class="auth-footer">
+          <a *ngIf="mode() === 'login'" (click)="setMode('recovery')">Esqueci minha senha</a>
+          <a *ngIf="mode() === 'recovery'" (click)="setMode('login')">Voltar para o Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

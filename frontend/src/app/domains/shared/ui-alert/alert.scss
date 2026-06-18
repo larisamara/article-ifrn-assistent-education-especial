@@ -1,0 +1,28 @@
+.alert-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  min-width: 300px;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  z-index: 2000;
+  color: white;
+  animation: slideIn 0.3s ease-out forwards;
+
+  &.success { background-color: #10b981; }
+  &.error { background-color: #ef4444; }
+  &.warning { background-color: #f59e0b; }
+
+  p { margin: 0; font-weight: 600; flex: 1; }
+  .icon { font-size: 1.5rem; }
+  .close { background: none; border: none; color: white; cursor: pointer; font-size: 1rem; opacity: 0.7; &:hover { opacity: 1; } }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
