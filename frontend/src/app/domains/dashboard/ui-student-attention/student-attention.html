@@ -1,0 +1,24 @@
+<div class="card attention-card">
+  <div class="header">
+    <h3>Alunos que Precisam de Atenção</h3>
+    <a href="#" class="view-all">Ver turma →</a>
+  </div>
+
+  <div class="students-list">
+    <div class="student-item" *ngFor="let student of students">
+      <div class="student-main">
+        <div class="avatar" [style.background-color]="student.avatarColor">
+          {{ student.name.charAt(0) }}
+        </div>
+        <div class="info">
+          <span class="name">{{ student.name }}</span>
+          <span class="details">{{ student.condition }}</span>
+        </div>
+      </div>
+      <div class="tag-container">
+        <span class="tag" [class]="student.tagType">{{ student.tagLabel }}</span>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,194 @@
+<div class="management-container">
+  <header class="page-header">
+    <div class="header-content">
+      <h1>Dashboard de Gestão Escolar</h1>
+      <p>Visão geral da rede municipal de ensino</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-outline" (click)="exportReport()">
+        <span class="icon">📥</span> Exportar Relatório
+      </button>
+    </div>
+  </header>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card blue">
+      <div class="stat-info">
+        <p class="stat-label">Alunos NEE Total</p>
+        <p class="stat-value">{{ totalNEEStudents() }}</p>
+        <p class="stat-sub">em {{ schoolsData().length }} escolas</p>
+      </div>
+      <div class="stat-icon-wrapper">
+        <span class="icon">👥</span>
+      </div>
+    </div>
+
+    <div class="stat-card purple">
+      <div class="stat-info">
+        <p class="stat-label">Professores Rede</p>
+        <p class="stat-value">{{ totalTeachers() }}</p>
+        <p class="stat-sub">média {{ (totalNEEStudents() / totalTeachers()).toFixed(1) }} NEE/prof</p>
+      </div>
+      <div class="stat-icon-wrapper">
+        <span class="icon">🏫</span>
+      </div>
+    </div>
+
+    <div class="stat-card orange">
+      <div class="stat-info">
+        <p class="stat-label">Carga Média</p>
+        <p class="stat-value">{{ avgLoad() }}%</p>
+        <p class="stat-sub" [class.danger]="avgLoad() > 75">
+          {{ avgLoad() > 75 ? '⚠️ Acima do ideal' : '✓ Dentro do ideal' }}
+        </p>
+      </div>
+      <div class="stat-icon-wrapper">
+        <span class="icon">📈</span>
+      </div>
+    </div>
+
+    <div class="stat-card red">
+      <div class="stat-info">
+        <p class="stat-label">Absenteísmo Médio</p>
+        <p class="stat-value">{{ avgAbsenteeism() }}%</p>
+        <p class="stat-sub">professores da rede</p>
+      </div>
+      <div class="stat-icon-wrapper">
+        <span class="icon">⚠️</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- Main Column -->
+    <div class="main-column">
+      <!-- Bar Chart Section -->
+      <section class="card chart-card">
+        <h2 class="card-title">Alunos NEE e Carga por Escola</h2>
+        <div class="bar-chart-wrapper">
+          <div class="chart-content">
+            <div class="bar-group" *ngFor="let school of schoolsData()">
+              <div class="bars">
+                <div class="bar-nee" [style.height.%]="(school.neeStudents / 50) * 100">
+                  <span class="tooltip">{{ school.neeStudents }}</span>
+                </div>
+                <div class="bar-load" [style.height.%]="school.criticalLoad">
+                  <span class="tooltip">{{ school.criticalLoad }}%</span>
+                </div>
+              </div>
+              <span class="bar-name">{{ school.name.replace('EM ', '') }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <span class="dot nee"></span>
+            <span>Alunos NEE</span>
+          </div>
+          <div class="legend-item">
+            <span class="dot load"></span>
+            <span>Carga (%)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schools Table -->
+      <section class="card table-card">
+        <div class="card-header">
+          <h2 class="card-title">Escolas Críticas</h2>
+          <span class="badge danger">Atenção Necessária</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Escola</th>
+                <th class="text-center">Alunos NEE</th>
+                <th class="text-center">Professores</th>
+                <th>Carga</th>
+                <th class="text-center">Absenteísmo</th>
+                <th class="text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of schoolsData()">
+                <td><span class="school-name">{{ s.name }}</span></td>
+                <td class="text-center"><span class="badge info">{{ s.neeStudents }}</span></td>
+                <td class="text-center">{{ s.teachers }}</td>
+                <td>
+                  <div class="progress-container">
+                    <div class="progress-bar">
+                      <div class="progress-fill" [style.width.%]="s.criticalLoad" 
+                           [ngClass]="{
+                             'bg-red': s.criticalLoad >= 85,
+                             'bg-orange': s.criticalLoad >= 70 && s.criticalLoad < 85,
+                             'bg-green': s.criticalLoad < 70
+                           }"></div>
+                    </div>
+                    <span class="progress-label">{{ s.criticalLoad }}%</span>
+                  </div>
+                </td>
+                <td class="text-center">
+                  <span class="abs-val" [class.critical]="s.absenteeism >= 15">{{ s.absenteeism }}%</span>
+                </td>
+                <td class="text-center">
+                  <span class="badge-status" [class]="s.status.toLowerCase()">{{ s.status }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Side Column -->
+    <div class="side-column">
+      <!-- Distribution Chart -->
+      <section class="card distribution-card">
+        <h2 class="card-title">Distribuição por Tipo de NEE</h2>
+        <div class="pie-chart-container">
+          <div class="pie-mock">
+            <div class="pie-center">
+              <span class="val">100%</span>
+              <span class="label">Total</span>
+            </div>
+          </div>
+        </div>
+        <div class="distribution-legend">
+          <div class="dist-item" *ngFor="let item of neeDistribution">
+            <div class="dist-info">
+              <span class="dist-dot" [style.background-color]="item.color"></span>
+              <span class="dist-name">{{ item.name }}</span>
+            </div>
+            <span class="dist-value">{{ item.value }}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Network Alerts -->
+      <section class="card alerts-card">
+        <div class="card-header-icon">
+          <span class="icon">🔔</span>
+          <h2 class="card-title">Alertas da Rede</h2>
+        </div>
+        <div class="alerts-list">
+          <div class="alert-item" *ngFor="let alert of alerts">
+            <p class="alert-school">{{ alert.school }}</p>
+            <p class="alert-msg">{{ alert.message }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recommendations -->
+      <section class="card recommendations-card">
+        <h2 class="card-title">💡 Recomendações</h2>
+        <ul class="rec-list">
+          <li *ngFor="let rec of recommendations">
+            {{ rec }}
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 260px;
+  transition: margin 0.3s ease-in-out;
+  min-height: 100vh;
+  width: calc(100% - 260px);
+  overflow-x: hidden;
+  box-sizing: border-box;
+
+  @media (max-width: 1024px) {
+    margin-left: 0;
+    width: 100%;
+  }
+}

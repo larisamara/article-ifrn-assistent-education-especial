@@ -1,0 +1,90 @@
+.mental-load-card {
+  box-sizing: border-box; // Garante que padding e border fiquem dentro da largura
+  padding: 1.5rem;
+  background: white;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e2e8f0;
+  box-shadow: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+  max-width: 100%; // Previne vazamento
+
+  &:hover {
+    border-color: #cbd5e1;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .icon {
+      font-size: 1.25rem;
+      color: #64748b;
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+    }
+
+    .text {
+      h3 {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: #1e293b;
+      }
+
+      p {
+        margin: 0.25rem 0 0 0;
+        font-size: 0.875rem;
+        color: #64748b;
+        line-height: 1.4;
+
+        strong {
+          color: #1e293b;
+        }
+      }
+    }
+  }
+
+  .chart-container {
+    width: 56px;
+    height: 56px;
+
+    .circular-chart {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+
+      .circle-bg {
+        fill: none;
+        stroke: #f1f5f9;
+        stroke-width: 3.5;
+      }
+
+      .circle {
+        fill: none;
+        stroke-width: 3.5;
+        stroke-linecap: round;
+        stroke: #6366f1; // Mantido apenas no gráfico para indicação de dados
+        transition: stroke-dasharray 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .percentage {
+        fill: #1e293b;
+        font-family: inherit;
+        font-size: 0.55rem;
+        font-weight: 800;
+        text-anchor: middle;
+      }
+    }
+  }
+}

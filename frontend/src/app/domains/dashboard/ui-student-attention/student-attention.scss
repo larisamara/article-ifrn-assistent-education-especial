@@ -1,0 +1,121 @@
+.attention-card {
+  padding: 1.75rem;
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0; // Borda cinza claro fina
+  box-shadow: none; // Removida elevação
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.75rem;
+
+    h3 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .view-all {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #6366f1;
+      text-decoration: none;
+      
+      &:hover {
+        color: #4f46e5;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .students-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .student-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.875rem 1rem;
+    margin: 0 -1rem;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    
+    &:hover {
+      background: #f8fafc;
+      
+      .tag-container .arrow {
+        transform: translateX(4px);
+        color: #6366f1;
+      }
+    }
+
+    .student-main {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 1rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+
+        .name {
+          font-size: 0.9375rem;
+          font-weight: 700;
+          color: #1e293b;
+        }
+
+        .details {
+          font-size: 0.8125rem;
+          color: #64748b;
+          font-weight: 500;
+        }
+      }
+    }
+
+    .tag-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      .tag {
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.25rem 0.75rem;
+        border-radius: 99px;
+
+        &.critical {
+          background: #fee2e2;
+          color: #b91c1c;
+          border: 1px solid #fecaca;
+        }
+      }
+
+      .arrow {
+        color: #cbd5e1;
+        font-size: 1rem;
+        transition: all 0.2s ease;
+      }
+    }
+  }
+}
