@@ -1,0 +1,194 @@
+<div class="pei-container">
+  <header class="page-header">
+    <div class="header-left">
+      <h1>PEI - Plano de Ensino Individualizado</h1>
+      <p>Planejamento centrado no aluno com participação da família e equipe</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-outline">
+        <span class="icon">📥</span> Exportar PDF
+      </button>
+      <button class="btn-primary">
+        <span class="icon">+</span> Novo PEI
+      </button>
+    </div>
+  </header>
+
+  <!-- Student Selector Card -->
+  <section class="card student-selector-card">
+    <div class="student-profile-info">
+      <div class="avatar-large">
+        {{ student().name.charAt(0) }}
+      </div>
+      <div class="info-content">
+        <div class="select-wrapper">
+          <select [value]="student().name">
+            <option>{{ student().name }}</option>
+          </select>
+        </div>
+        <div class="badges-row">
+          <span class="badge info">{{ student().age }} anos</span>
+          <span class="badge secondary" *ngFor="let tag of student().tags">{{ tag }}</span>
+        </div>
+      </div>
+      <div class="update-info">
+        <p class="label">Última atualização</p>
+        <p class="date">{{ student().lastUpdate }}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="pei-grid">
+    <!-- Main Column -->
+    <div class="main-column">
+      <!-- Equipe Multidisciplinar -->
+      <section class="card">
+        <div class="section-title">
+          <span class="icon">👥</span>
+          <h2>Equipe Multidisciplinar</h2>
+        </div>
+        <div class="team-grid">
+          <div class="team-member" *ngFor="let member of team()">
+            <p class="member-name">{{ member.name }}</p>
+            <p class="member-role">{{ member.role }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Perfil do Aluno -->
+      <section class="card profile-card">
+        <div class="section-title">
+          <span class="icon">🧡</span>
+          <h2>Perfil do Aluno (Centrado na Pessoa)</h2>
+        </div>
+
+        <div class="profile-sections">
+          <div class="profile-group">
+            <h3 class="strengths">✨ Forças e Talentos</h3>
+            <ul>
+              <li *ngFor="let s of profile().strengths">{{ s }}</li>
+            </ul>
+          </div>
+
+          <div class="profile-group">
+            <h3 class="challenges">🎯 Desafios a Trabalhar</h3>
+            <ul>
+              <li *ngFor="let c of profile().challenges">{{ c }}</li>
+            </ul>
+          </div>
+
+          <div class="profile-group">
+            <h3 class="preferences">💙 Preferências e Conforto</h3>
+            <ul>
+              <li *ngFor="let p of profile().preferences">{{ p }}</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Metas e Objetivos -->
+      <section class="card">
+        <div class="section-header">
+          <div class="section-title">
+            <span class="icon">🎯</span>
+            <h2>Metas e Objetivos</h2>
+          </div>
+          <button class="btn-small">+ Nova Meta</button>
+        </div>
+
+        <div class="goals-list">
+          <div class="goal-item" *ngFor="let goal of goals()">
+            <div class="goal-header">
+              <div class="goal-meta">
+                <span class="badge info">{{ goal.type }}</span>
+                <span class="badge outline">{{ goal.duration }}</span>
+              </div>
+              <button class="btn-icon">✏️</button>
+            </div>
+            <h3>{{ goal.title }}</h3>
+            <div class="strategies">
+              <p class="label">Estratégias:</p>
+              <ul>
+                <li *ngFor="let s of goal.strategies">→ {{ s }}</li>
+              </ul>
+            </div>
+            <div class="progress-section">
+              <div class="progress-info">
+                <span>Progresso</span>
+                <span class="pct">{{ goal.progress }}%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="fill" [style.width.%]="goal.progress"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Sidebar Column -->
+    <aside class="side-column">
+      <!-- Adaptações -->
+      <section class="card adaptations-card">
+        <div class="section-title">
+          <span class="icon">🏫</span>
+          <h3>Adaptações - Sala de Aula</h3>
+        </div>
+        <ul class="check-list">
+          <li *ngFor="let item of adaptations().classroom">✓ {{ item }}</li>
+        </ul>
+      </section>
+
+      <section class="card adaptations-card purple">
+        <div class="section-title">
+          <span class="icon">📝</span>
+          <h3>Adaptações - Avaliação</h3>
+        </div>
+        <ul class="check-list">
+          <li *ngFor="let item of adaptations().evaluation">✓ {{ item }}</li>
+        </ul>
+      </section>
+
+      <section class="card adaptations-card green">
+        <div class="section-title">
+          <span class="icon">🎒</span>
+          <h3>Materiais e Recursos</h3>
+        </div>
+        <ul class="check-list">
+          <li *ngFor="let item of adaptations().materials">✓ {{ item }}</li>
+        </ul>
+      </section>
+
+      <!-- Ciclo Família-Escola -->
+      <section class="card family-engagement-card">
+        <div class="section-title">
+          <span class="icon">📈</span>
+          <h3>Ciclo Família-Escola</h3>
+        </div>
+        <div class="engagement-list">
+          <div class="engagement-item" *ngFor="let event of familyCycle()">
+            <div class="event-meta">
+              <span class="badge" [ngClass]="event.type === 'Reunião' ? 'warning' : 'info'">{{ event.type }}</span>
+              <span class="date">{{ event.date }}</span>
+            </div>
+            <p class="summary">{{ event.description }}</p>
+          </div>
+        </div>
+        <button class="btn-outline full-width">Registrar Interação</button>
+      </section>
+
+      <!-- Info Box -->
+      <section class="card info-box">
+        <h3>💡 Sobre o PEI</h3>
+        <p>O PEI é construído COM o aluno e a família, não PARA eles. Deve refletir:</p>
+        <ul>
+          <li>• As forças do aluno</li>
+          <li>• Suas preferências</li>
+          <li>• O que funciona para ele</li>
+          <li>• Metas significativas</li>
+          <li>• Participação ativa da família</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</div>
