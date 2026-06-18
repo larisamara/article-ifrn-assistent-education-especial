@@ -1,0 +1,198 @@
+<div class="students-container">
+  <app-alert-toast></app-alert-toast>
+  
+  <header class="page-header">
+    <div class="title-section">
+      <h1>Minha Turma - 4º Ano A</h1>
+      <p class="stats">{{ totalStudents() }} alunos • {{ neeStudents() }} com NEE</p>
+    </div>
+    <div class="actions-section">
+      <button class="btn-primary" (click)="openModal()">
+        <span class="icon">+</span> Novo Aluno
+      </button>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Buscar por nome ou necessidade..." (input)="updateSearch($event)">
+    </div>
+    <div class="filter-buttons">
+      <button 
+        *ngFor="let f of ['Todos', 'Atenção', 'Estável', 'Evoluindo']" 
+        [class.active]="currentFilter() === f"
+        (click)="setFilter(f)">
+        {{ f }}
+      </button>
+    </div>
+  </div>
+
+  <div class="kanban-board">
+    <div class="kanban-column" *ngFor="let col of columns">
+      <div class="column-header">
+        <h3>{{ col.label }}</h3>
+        <span class="count">{{ studentsByStatus(col.id).length }} alunos</span>
+      </div>
+
+      <div class="cards-list">
+        <div class="student-card" 
+             *ngFor="let student of studentsByStatus(col.id)" 
+             [ngClass]="{
+               'border-red': col.id === 'Atenção',
+               'border-purple': col.id === 'Estável',
+               'border-green': col.id === 'Evoluindo'
+             }">
+          <div class="card-header">
+            <div class="student-info" (click)="viewStudent(student)">
+              <div class="avatar" [style.background-color]="student.avatarColor">
+                {{ student.name.charAt(0) }}
+              </div>
+              <div class="name-age">
+                <h4>{{ student.name }}</h4>
+                <span class="age">{{ student.age }} anos</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <span class="arrow" (click)="viewStudent(student)">→</span>
+            </div>
+          </div>
+
+          <div class="needs-row">
+            <span class="tag-need" *ngFor="let need of student.needs">{{ need }}</span>
+          </div>
+
+          <div class="info-rows">
+            <div class="info-row">
+              <span class="label">Estado emocional:</span>
+              <span class="badge" [class]="student.emotionalState.toLowerCase()">{{ student.emotionalState }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Frequência:</span>
+              <span class="value" [class]="student.frequency < 85 ? 'text-red' : 'text-green'">{{ student.frequency }}%</span>
+            </div>
+          </div>
+
+          <div class="card-footer-simple">
+            Última atualização: {{ student.lastUpdate }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Aluno -->
+  <div class="modal-overlay" *ngIf="isModalOpen()">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="header-text">
+          <h2>{{ isEditing() ? 'Editar' : 'Cadastrar Novo' }} Aluno</h2>
+          <p>Preencha as informações do estudante e seus responsáveis</p>
+        </div>
+        <button class="close-btn" (click)="closeModal()">✕</button>
+      </div>
+      
+      <div class="modal-body">
+        <form [formGroup]="regForm" (ngSubmit)="onSubmit()">
+          <!-- Dados Básicos -->
+          <div class="form-section">
+            <h3 class="section-title">Dados do Estudante</h3>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label>Nome Completo *</label>
+                <input type="text" formControlName="name" placeholder="Nome completo do aluno">
+              </div>
+              <div class="form-group">
+                <label>Data de Nascimento *</label>
+                <input type="date" formControlName="birthDate">
+              </div>
+              <div class="form-group">
+                <label>Idade *</label>
+                <input type="number" formControlName="age" placeholder="Ex: 10">
+              </div>
+              <div class="form-group">
+                <label>Turma/Série *</label>
+                <input type="text" formControlName="grade" placeholder="Ex: 5º Ano B">
+              </div>
+              <div class="form-group">
+                <label>Status Inicial *</label>
+                <select formControlName="status">
+                  <option value="Atenção">Necessita Atenção</option>
+                  <option value="Estável">Estável</option>
+                  <option value="Evoluindo">Evoluindo</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label>Endereço Residencial</label>
+                <input type="text" formControlName="address" placeholder="Rua, número, bairro - Cidade">
+              </div>
+            </div>
+          </div>
+
+          <!-- Necessidades Especiais -->
+          <div class="form-section">
+            <h3 class="section-title">Necessidades Educacionais Especiais (NEE)</h3>
+            <div class="needs-grid">
+              <label *ngFor="let option of neeOptions" class="need-checkbox" [class.selected]="isNeedSelected(option)">
+                <input type="checkbox" [checked]="isNeedSelected(option)" (change)="toggleNeed(option)">
+                <span>{{ option }}</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Responsáveis -->
+          <div class="form-section" formArrayName="guardians">
+            <div class="section-header">
+              <h3 class="section-title">Responsáveis</h3>
+              <button type="button" class="btn-add-text" (click)="addGuardian()">+ Adicionar Responsável</button>
+            </div>
+            
+            <div class="guardian-form-card" *ngFor="let g of guardians.controls; let i = index" [formGroupName]="i">
+              <div class="guardian-form-header">
+                <h4>Responsável {{ i + 1 }}</h4>
+                <button type="button" class="btn-remove" *ngIf="guardians.length > 1" (click)="removeGuardian(i)">Remover</button>
+              </div>
+              
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Nome *</label>
+                  <input type="text" formControlName="name" placeholder="Nome do responsável">
+                </div>
+                <div class="form-group">
+                  <label>Parentesco *</label>
+                  <select formControlName="relationship">
+                    <option value="Mãe">Mãe</option>
+                    <option value="Pai">Pai</option>
+                    <option value="Avó">Avó</option>
+                    <option value="Avô">Avô</option>
+                    <option value="Tio/Tia">Tio/Tia</option>
+                    <option value="Outro">Outro</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Telefone *</label>
+                  <input type="text" formControlName="phone" placeholder="(11) 98765-4321">
+                </div>
+                <div class="form-group">
+                  <label>WhatsApp</label>
+                  <input type="text" formControlName="whatsapp" placeholder="5511987654321">
+                </div>
+                <div class="form-group full-width">
+                  <label>E-mail</label>
+                  <input type="email" formControlName="email" placeholder="email@exemplo.com">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-ghost" (click)="closeModal()">Cancelar</button>
+            <button type="submit" class="btn-primary" [disabled]="loading()">
+              {{ loading() ? 'Salvando...' : (isEditing() ? 'Salvar Alterações' : 'Cadastrar Aluno') }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

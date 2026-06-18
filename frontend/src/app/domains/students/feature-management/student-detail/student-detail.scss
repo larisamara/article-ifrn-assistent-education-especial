@@ -1,0 +1,260 @@
+.detail-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #f9fbff;
+  min-height: 100vh;
+
+  .breadcrumb {
+    margin-bottom: 1.5rem;
+    .back-link {
+      background: none;
+      border: none;
+      color: #6b7280;
+      font-size: 0.875rem;
+      cursor: pointer;
+      &:hover { color: #111827; }
+    }
+  }
+
+  .student-profile-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+
+    .profile-main {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+
+      .avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .profile-info {
+        .name-edit {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          h1 { margin: 0; font-size: 1.5rem; color: #111827; }
+          .edit-btn {
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            &:hover { background: #e5e7eb; }
+          }
+        }
+
+        .details {
+          margin: 0.25rem 0 0.75rem 0;
+          font-size: 0.875rem;
+          color: #6b7280;
+          .status-tag {
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+            &.ansioso { color: #ef4444; background: #fef2f2; }
+          }
+        }
+
+        .tags-row {
+          display: flex;
+          gap: 0.5rem;
+          .tag {
+            background: #f3f4f6;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: #4b5563;
+          }
+        }
+      }
+    }
+
+    .frequency-section {
+      text-align: right;
+      .freq-label { font-size: 0.75rem; color: #6b7280; display: block; }
+      .freq-value { font-size: 2rem; font-weight: 800; color: #ef4444; }
+    }
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
+
+    @media (max-width: 960px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      h3 { margin: 0; font-size: 1rem; color: #111827; }
+    }
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 1rem;
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #f3f4f6;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+      padding-left: 1.5rem;
+
+      .timeline-icon {
+        position: absolute;
+        left: -1rem;
+        width: 2rem;
+        height: 2rem;
+        background: white;
+        border: 2px solid #f3f4f6;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        z-index: 1;
+      }
+
+      .timeline-content {
+        .item-header {
+          display: flex;
+          justify-content: space-between;
+          margin-bottom: 0.5rem;
+          .type { font-weight: 700; font-size: 0.875rem; color: #374151; }
+          .date { font-size: 0.75rem; color: #9ca3af; }
+        }
+        .description { font-size: 0.875rem; color: #4b5563; margin-bottom: 0.75rem; }
+        .score-dots {
+          display: flex; gap: 4px;
+          .dot { width: 12px; height: 4px; border-radius: 2px; background: #e5e7eb; &.filled { background: #f59e0b; } }
+        }
+      }
+    }
+  }
+
+  .interactions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    .interaction-box {
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+
+      &.pink { background: #fff1f2; border-color: #fecdd3; }
+      &.blue { background: #eff6ff; border-color: #dbeafe; }
+
+      .box-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        .type { color: #374151; }
+        .date { color: #9ca3af; }
+      }
+      .description { font-size: 0.875rem; color: #4b5563; margin-bottom: 0.5rem; }
+      .response { font-size: 0.8125rem; font-style: italic; color: #6b7280; padding-left: 0.5rem; border-left: 2px solid #e5e7eb; }
+    }
+  }
+
+  .new-interaction-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .quick-actions {
+    h3 { margin-top: 0; font-size: 1rem; margin-bottom: 1.25rem; }
+    .actions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        color: #374151;
+        cursor: pointer;
+        text-align: left;
+        &:hover { background: #f9fafb; }
+      }
+    }
+  }
+
+  .strategies-card {
+    background: #f5f3ff;
+    .strategies-list {
+      list-style: none;
+      padding: 0; margin: 0 0 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      li {
+        display: flex; gap: 0.75rem; align-items: flex-start;
+        .number {
+          background: #6366f1; color: white; width: 20px; height: 20px; border-radius: 50%;
+          display: flex; align-items: center; justify-content: center; font-size: 0.7rem; flex-shrink: 0;
+        }
+        .text { font-size: 0.8125rem; color: #4b5563; }
+      }
+    }
+    .ai-disclaimer {
+      padding-top: 1rem; border-top: 1px solid rgba(0,0,0,0.05);
+      display: flex; gap: 0.5rem;
+      .sparkle { color: #f59e0b; }
+      p { font-size: 0.7rem; color: #6b7280; margin: 0; }
+    }
+  }
+}

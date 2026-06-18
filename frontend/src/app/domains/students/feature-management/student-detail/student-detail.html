@@ -1,0 +1,116 @@
+<div class="detail-container" *ngIf="student()">
+  <nav class="breadcrumb">
+    <button (click)="goBack()" class="back-link">← Voltar para turma</button>
+  </nav>
+
+  <!-- Header Card com Dados Pessoais -->
+  <header class="student-profile-card">
+    <div class="profile-main">
+      <div class="avatar" [style.background-color]="student().avatarColor">
+        {{ student().name.charAt(0) }}
+      </div>
+      <div class="profile-info">
+        <div class="name-edit">
+          <h1>{{ student().name }}</h1>
+          <!-- Ícone/Botão de edição dentro do card como solicitado -->
+          <button class="edit-btn" (click)="editStudent()">✏️ Editar</button>
+        </div>
+        <div class="details">
+          <span>{{ student().age }} anos</span> • 
+          <span class="status-tag" [class]="student().emotionalState.toLowerCase()">{{ student().emotionalState }}</span>
+        </div>
+        <div class="tags-row">
+          <span class="tag" *ngFor="let tag of student().tags">{{ tag }}</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="frequency-section">
+      <span class="freq-label">Frequência</span>
+      <span class="freq-value">{{ student().frequency }}%</span>
+    </div>
+  </header>
+
+  <div class="detail-grid">
+    <div class="main-column">
+      <!-- Linha do Tempo de Evolução -->
+      <section class="card timeline-card">
+        <div class="card-header">
+          <span class="icon">📈</span>
+          <h3>Linha do Tempo de Evolução</h3>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item" *ngFor="let item of student().timeline">
+            <div class="timeline-icon">{{ item.icon }}</div>
+            <div class="timeline-content">
+              <div class="item-header">
+                <span class="type">{{ item.type }}</span>
+                <span class="date">{{ item.date }}</span>
+              </div>
+              <p class="description">{{ item.description }}</p>
+              <!-- Representação de progresso opcional -->
+              <div class="score-dots" *ngIf="item.score">
+                <span *ngFor="let dot of [1,2,3,4,5]" class="dot" [class.filled]="dot <= item.score"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Histórico de Interações -->
+      <section class="card interactions-card">
+        <div class="card-header">
+          <span class="icon">💬</span>
+          <h3>Histórico de Interações</h3>
+        </div>
+        <div class="interactions-list">
+          <div class="interaction-box" *ngFor="let item of student().interactions" [class]="item.color">
+            <div class="box-header">
+              <span class="type">{{ item.type }}</span>
+              <span class="date">{{ item.date }}</span>
+            </div>
+            <p class="description">{{ item.description }}</p>
+            <p class="response" *ngIf="item.response">{{ item.response }}</p>
+          </div>
+        </div>
+        <button class="new-interaction-btn">Nova Interação</button>
+      </section>
+    </div>
+
+    <aside class="side-column">
+      <!-- Ações Rápidas -->
+      <section class="card quick-actions">
+        <h3>Ações Rápidas</h3>
+        <div class="actions-list">
+          <button class="action-btn">
+            <span class="icon">📝</span> Registrar Evento
+          </button>
+          <button class="action-btn">
+            <span class="icon">📞</span> Contatar Família
+          </button>
+          <button class="action-btn">
+            <span class="icon">🧩</span> Adaptar Atividade
+          </button>
+        </div>
+      </section>
+
+      <!-- Estratégias Recomendadas -->
+      <section class="card strategies-card">
+        <div class="card-header">
+          <span class="icon">💡</span>
+          <h3>Estratégias Recomendadas</h3>
+        </div>
+        <ul class="strategies-list">
+          <li *ngFor="let strat of student().strategies; let i = index">
+            <span class="number">{{ i + 1 }}</span>
+            <span class="text">{{ strat }}</span>
+          </li>
+        </ul>
+        <div class="ai-disclaimer">
+          <span class="sparkle">✨</span>
+          <p>Estas estratégias foram geradas pela IA com base no perfil e histórico do aluno</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
