@@ -4,6 +4,8 @@ import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormArray } fr
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertComponent } from '@domains/shared/ui-alert/alert';
 import { AlertService } from '@domains/shared/util-alert/alert.service';
+import { StudentService } from '../services/student.service';
+import { Student } from '../models/student.model';
 
 @Component({
   selector: 'app-students',
@@ -17,89 +19,29 @@ export class StudentsComponent implements OnInit {
   private alertService = inject(AlertService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private studentService = inject(StudentService);
 
-  // Estados da UI
+  // Estados da UI (Controller state)
   searchText = signal('');
   currentFilter = signal('Todos');
   isModalOpen = signal(false);
   isEditing = signal(false);
   loading = signal(false);
 
-  // Lista simulada de alunos baseada no protótipo
-  users = signal<any[]>([
-    { 
-      id: 1, 
-      name: 'Lucas Oliveira', 
-      age: 8,
-      grade: '4º Ano A',
-      status: 'Atenção',
-      needs: ['TEA', 'Hipersensibilidade'],
-      emotionalState: 'Ansioso',
-      frequency: 75,
-      lastUpdate: '2026-04-01',
-      avatarColor: '#6366f1'
-    },
-    { 
-      id: 2, 
-      name: 'Mariana Santos', 
-      age: 9,
-      grade: '4º Ano A',
-      status: 'Estável',
-      needs: ['TDAH'],
-      emotionalState: 'Animada',
-      frequency: 92,
-      lastUpdate: '2026-04-02',
-      avatarColor: '#6366f1'
-    },
-    { 
-      id: 3, 
-      name: 'João Pedro Lima', 
-      age: 9,
-      grade: '4º Ano A',
-      status: 'Estável',
-      needs: ['TEA', 'Comunicação não-verbal'],
-      emotionalState: 'Calmo',
-      frequency: 80,
-      lastUpdate: '2026-04-02',
-      avatarColor: '#6366f1'
-    },
-    { 
-      id: 4, 
-      name: 'Pedro Costa', 
-      age: 10,
-      grade: '4º Ano A',
-      status: 'Evoluindo',
-      needs: ['Altas Habilidades', 'Superdotação'],
-      emotionalState: 'Entediado',
-      frequency: 88,
-      lastUpdate: '2026-04-02',
-      avatarColor: '#6366f1'
-    },
-    { 
-      id: 5, 
-      name: 'Ana Paula Silva', 
-      age: 7,
-      grade: '4º Ano A',
-      status: 'Evoluindo',
-      needs: ['Dislexia'],
-      emotionalState: 'Confiante',
-      frequency: 95,
-      lastUpdate: '2026-04-01',
-      avatarColor: '#6366f1'
-    }
-  ]);
+  // Accessing the Model data
+  users = this.studentService.students;
 
-  // Colunas do Kanban
+  // Colunas do Kanban (UI Config)
   columns = [
     { id: 'Atenção', label: 'Necessita Atenção', color: 'red' },
     { id: 'Estável', label: 'Estável', color: 'purple' },
     { id: 'Evoluindo', label: 'Evoluindo', color: 'green' }
   ];
 
-  // Opções de NEE
+  // Opções de NEE (UI Config)
   neeOptions = ['TEA', 'TDAH', 'Dislexia', 'Altas Habilidades', 'Deficiência Visual', 'Deficiência Auditiva', 'Hipersensibilidade'];
 
-  // Formulário Reativo
+  // Formulário Reativo (Controller-managed view state)
   regForm: FormGroup = this.createForm();
 
   createForm() {
@@ -131,7 +73,7 @@ export class StudentsComponent implements OnInit {
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
       if (params['edit']) {
-        const student = this.users().find(u => u.id === +params['edit']);
+        const student = this.studentService.getStudentById(+params['edit']);
         if (student) {
           setTimeout(() => this.openModal(student), 100);
         }
@@ -166,7 +108,7 @@ export class StudentsComponent implements OnInit {
     return (this.regForm.get('needs')?.value as string[]).includes(need);
   }
 
-  // Filtragem reativa
+  // Filtragem reativa (Controller logic for View optimization)
   filteredUsers = computed(() => {
     const search = this.searchText().toLowerCase();
     const filter = this.currentFilter();
@@ -188,11 +130,11 @@ export class StudentsComponent implements OnInit {
     this.currentFilter.set(filter);
   }
 
-  // Estatísticas
+  // Estatísticas (Delegated to Model or computed from it)
   totalStudents = computed(() => this.users().length);
   neeStudents = computed(() => this.users().filter(u => u.needs.length > 0).length);
 
-  viewStudent(student: any) {
+  viewStudent(student: Student) {
     this.router.navigate(['/turmas', student.id]);
   }
 
@@ -237,20 +179,15 @@ export class StudentsComponent implements OnInit {
 
     this.loading.set(true);
 
+    // Simulando delay de API (Model interaction)
     setTimeout(() => {
       const data = this.regForm.value;
       
       if (this.isEditing()) {
-        this.users.update(list => list.map(u => u.id === data.id ? { ...u, ...data } : u));
+        this.studentService.updateStudent(data);
         this.alertService.show('Dados do aluno atualizados!', 'success');
       } else {
-        const newStudent = { 
-          ...data, 
-          id: Date.now(), 
-          lastUpdate: new Date().toISOString().split('T')[0],
-          avatarColor: '#6366f1'
-        };
-        this.users.update(list => [...list, newStudent]);
+        this.studentService.addStudent(data);
         this.alertService.show('Aluno matriculado com sucesso!', 'success');
       }
 
