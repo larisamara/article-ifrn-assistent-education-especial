@@ -1,0 +1,155 @@
+@use '../../../styles/theme-vars.scss' as vars;
+
+.comm-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #f8fafc;
+  min-height: 100vh;
+
+  .page-header {
+    margin-bottom: 2.5rem;
+    h1 { font-size: 1.875rem; font-weight: 700; color: #1e293b; margin: 0 0 0.5rem 0; }
+    p { font-size: 1rem; color: #64748b; margin: 0; }
+  }
+
+  .comm-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 1.5rem;
+    @media (max-width: 1200px) { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    padding: 1.5rem;
+  }
+
+  .message-card {
+    .card-header {
+      display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem;
+      .icon { font-size: 1.5rem; color: #6366f1; }
+      h2 { font-size: 1.25rem; font-weight: 700; color: #1e293b; margin: 0; }
+    }
+
+    .form-body {
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex; flex-direction: column; gap: 0.75rem;
+      label { font-size: 0.875rem; font-weight: 600; color: #475569; }
+      .label-row { display: flex; justify-content: space-between; align-items: center; }
+    }
+
+    .channel-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      .channel-btn {
+        padding: 1rem; border: 2px solid #e2e8f0; border-radius: 12px; background: white;
+        cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+        
+        .icon { font-size: 1.25rem; }
+        .label { font-weight: 700; color: #64748b; }
+
+        &.whatsapp.active { border-color: #22c55e; background: #f0fdf4; .label { color: #166534; } }
+        &.coord.active { border-color: #6366f1; background: #f5f3ff; .label { color: #3730a3; } }
+        &:hover:not(.active) { border-color: #cbd5e1; }
+      }
+    }
+
+    .selection-box {
+      border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.5rem;
+      max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.25rem;
+      
+      &.students { max-height: 240px; }
+
+      .selection-item {
+        display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0.75rem;
+        border-radius: 8px; cursor: pointer; transition: background 0.2s;
+        &:hover { background: #f8fafc; }
+        
+        input[type="checkbox"] { width: 1.125rem; height: 1.125rem; cursor: pointer; accent-color: #6366f1; }
+        .name { font-size: 0.9375rem; color: #1e293b; font-weight: 500; }
+        
+        .student-info { flex: 1; display: flex; justify-content: space-between; align-items: center; }
+      }
+    }
+
+    .selection-count { font-size: 0.75rem; color: #6366f1; font-weight: 600; margin: 0; }
+
+    .selected-badges {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;
+      .badge { display: flex; align-items: center; gap: 0.375rem; padding: 4px 10px;
+        .remove { background: none; border: none; padding: 0; color: inherit; cursor: pointer; opacity: 0.6; &:hover { opacity: 1; } }
+      }
+    }
+
+    .templates-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+      .template-btn {
+        text-align: left; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 10px; background: white;
+        cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem;
+        
+        .icon { color: #6366f1; opacity: 0.7; }
+        .title { font-size: 0.8125rem; font-weight: 600; color: #475569; }
+
+        &.active { border-color: #6366f1; background: #f5f3ff; .title { color: #3730a3; } }
+        &:hover:not(.active) { border-color: #cbd5e1; }
+      }
+    }
+
+    textarea {
+      width: 100%; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px;
+      font-size: 0.9375rem; outline: none; transition: all 0.2s; resize: vertical; line-height: 1.5;
+      &:focus { border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+    }
+
+    .textarea-footer { display: flex; justify-content: space-between; align-items: center;
+      .hint { font-size: 0.75rem; color: #94a3b8; }
+    }
+
+    .btn-text { background: none; border: none; padding: 0; color: #6366f1; font-weight: 600; font-size: 0.8125rem; cursor: pointer; &:hover { text-decoration: underline; } }
+
+    .btn-large { padding: 1rem; border-radius: 12px; font-size: 1.125rem; font-weight: 700; }
+    .wa-theme { background: #22c55e; color: white; &:hover { background: #16a34a; } }
+    .coord-theme { background: #6366f1; color: white; &:hover { background: #4f46e5; } }
+  }
+
+  .side-column {
+    .sticky-content { position: sticky; top: 2rem; }
+    
+    .preview-card {
+      .card-header-simple { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;
+        h3 { font-size: 1.125rem; font-weight: 700; color: #1e293b; margin: 0; }
+      }
+
+      .preview-viewport {
+        background: #f1f5f9; border-radius: 12px; padding: 1rem; min-height: 300px;
+        display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;
+        
+        .empty-preview { text-align: center; color: #94a3b8;
+          .icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+          p { font-size: 0.875rem; margin: 0; }
+        }
+      }
+
+      .smart-box {
+        background: #f0fdf4; border: 1px solid #dcfce7; border-radius: 12px; padding: 1rem;
+        h4 { font-size: 0.875rem; font-weight: 700; color: #166534; margin: 0 0 0.75rem 0; }
+        .smart-list { list-style: none; padding: 0; margin: 0;
+          li { font-size: 0.75rem; color: #166534; margin-bottom: 0.375rem; &:last-child { margin-bottom: 0; } }
+        }
+      }
+    }
+  }
+
+  .mt-4 { margin-top: 1rem; }
+  .full-width { width: 100%; }
+  .btn-outline { background: white; border: 1px solid #e2e8f0; padding: 0.75rem; border-radius: 10px; font-weight: 600; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; &:hover { background: #f1f5f9; } }
+  .badge { padding: 2px 8px; border-radius: 99px; font-size: 0.7rem; font-weight: 700;
+    &.info { background: #e0e7ff; color: #4338ca; }
+    &.success { background: #dcfce7; color: #166534; }
+  }
+}

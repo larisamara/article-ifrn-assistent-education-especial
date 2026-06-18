@@ -1,0 +1,226 @@
+@use '../../../styles/theme-vars.scss' as vars;
+
+.planner-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #f8fafc;
+  min-height: 100vh;
+
+  .page-header {
+    margin-bottom: 2.5rem;
+    h1 { font-size: 1.875rem; font-weight: 700; color: #1e293b; margin: 0 0 0.5rem 0; }
+    p { font-size: 1rem; color: #64748b; margin: 0; }
+  }
+
+  .planner-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    @media (max-width: 1024px) { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .generator-card {
+    background: linear-gradient(to bottom right, #f5f3ff, #ede9fe);
+    border-color: #ddd6fe;
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      .icon { font-size: 1.5rem; color: #6366f1; }
+      h2 { font-size: 1.25rem; font-weight: 700; color: #1e293b; margin: 0; }
+    }
+
+    .generator-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        label { font-size: 0.875rem; font-weight: 600; color: #475569; }
+        input, select {
+          padding: 0.75rem 1rem;
+          border: 1px solid #e2e8f0;
+          border-radius: 10px;
+          font-size: 0.9375rem;
+          outline: none;
+          &:focus { border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+        }
+      }
+
+      .nee-profiles {
+        .profiles-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+          gap: 0.75rem;
+          margin-top: 0.5rem;
+        }
+        .profile-checkbox {
+          position: relative;
+          background: white;
+          border: 1px solid #e2e8f0;
+          border-radius: 10px;
+          padding: 0.75rem;
+          cursor: pointer;
+          transition: all 0.2s;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+
+          input { width: 1rem; height: 1rem; cursor: pointer; }
+          label { font-size: 0.8125rem; font-weight: 600; color: #475569; cursor: pointer; flex: 1; display: flex; align-items: center; justify-content: space-between; }
+          
+          &.active { border-color: #6366f1; background: #f5f3ff; }
+          &:hover:not(.active) { border-color: #cbd5e1; }
+        }
+      }
+    }
+  }
+
+  .result-card {
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      h2 { font-size: 1.5rem; font-weight: 700; color: #1e293b; margin: 0; }
+      .header-actions { display: flex; gap: 0.75rem; }
+    }
+
+    .result-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+
+      h3 { font-size: 1.125rem; font-weight: 700; color: #1e293b; margin: 0 0 1rem 0; }
+
+      .base-plan-section {
+        background: #f8fafc;
+        padding: 1.25rem;
+        border-radius: 12px;
+        .base-content p { font-size: 0.9375rem; color: #475569; margin-bottom: 0.5rem; line-height: 1.5; }
+      }
+
+      .adaptations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1rem;
+      }
+
+      .adaptation-card {
+        background: #f5f3ff;
+        border: 2px solid #ddd6fe;
+        border-radius: 12px;
+        padding: 1.25rem;
+
+        .card-header-mini {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 1rem;
+          .student-count { font-size: 0.75rem; color: #64748b; font-weight: 500; }
+        }
+
+        .adaptation-list {
+          padding: 0; margin: 0; list-style: none;
+          li { font-size: 0.875rem; color: #475569; margin-bottom: 0.5rem; display: flex; gap: 0.5rem;
+            &::before { content: '✓'; color: #6366f1; font-weight: bold; }
+          }
+        }
+      }
+    }
+
+    .result-footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #f1f5f9;
+      background: #f0fdf4;
+      border-radius: 0 0 16px 16px;
+      margin: 2rem -1.5rem -1.5rem -1.5rem;
+      padding: 1rem 1.5rem;
+      p { font-size: 0.875rem; color: #166534; font-weight: 500; margin: 0; }
+    }
+  }
+
+  .side-column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .saved-plans-card {
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      .icon { color: #6366f1; }
+      h3 { font-size: 1.125rem; font-weight: 700; color: #1e293b; margin: 0; }
+    }
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      .saved-item {
+        padding: 0.75rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+        &:hover { border-color: #6366f1; background: #f5f3ff; }
+        .title { font-size: 0.9375rem; font-weight: 600; color: #1e293b; margin: 0 0 0.25rem 0; }
+        .meta { font-size: 0.75rem; color: #64748b; margin: 0; }
+      }
+    }
+  }
+
+  .ai-tips-card {
+    background: #faf5ff;
+    border-color: #e9d5ff;
+    h3 { font-size: 1rem; font-weight: 700; color: #581c87; margin: 0 0 1rem 0; }
+    .tips-list {
+      padding: 0; margin: 0; list-style: none;
+      li { font-size: 0.875rem; color: #6b21a8; margin-bottom: 0.75rem; display: flex; gap: 0.5rem;
+        &::before { content: '•'; font-weight: bold; }
+      }
+    }
+  }
+
+  // Buttons
+  .btn-primary, .btn-outline {
+    padding: 0.625rem 1.25rem;
+    border-radius: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: #6366f1; border: none; color: white; &:hover { background: #4f46e5; } }
+  .btn-outline { background: white; border: 1px solid #e2e8f0; color: #475569; &:hover { background: #f1f5f9; } }
+  .full-width { width: 100%; }
+
+  .badge { padding: 2px 6px; border-radius: 99px; font-size: 0.625rem; font-weight: 700;
+    &.info { background: #e0e7ff; color: #4338ca; }
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .rotating { animation: rotate 2s linear infinite; }
+}

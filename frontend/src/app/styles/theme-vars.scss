@@ -1,0 +1,91 @@
+:root {
+  /* Paleta Inspirada na Biblioteca (Indigo Moderno) */
+  --bg-primary: #f9fbff;
+  --bg-secondary: #ffffff;
+  --border-thin: 1px solid rgba(0, 0, 0, 0.05);
+  --border-medium: 1px solid #e5e7eb;
+  
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --text-light: #9ca3af;
+  
+  --primary-accent: #6366f1;
+  --primary-hover: #4f46e5;
+  
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --card-shadow-hover: 0 10px 20px rgba(0, 0, 0, 0.05);
+  
+  --input-bg: #ffffff;
+  --input-border: #e5e7eb;
+  --input-focus: #6366f1;
+
+  /* Cores de Status Suaves */
+  --blue-light: #eff6ff;
+  --blue-border: #dbeafe;
+  --blue-text: #3b82f6;
+
+  --purple-light: #f5f3ff;
+  --purple-border: #ede9fe;
+  --purple-text: #8b5cf6;
+
+  --green-light: #ecfdf5;
+  --green-border: #d1fae5;
+  --green-text: #10b981;
+
+  --orange-light: #fff7ed;
+  --orange-border: #ffedd5;
+  --orange-text: #f59e0b;
+
+  --red-light: #fef2f2;
+  --red-border: #fee2e2;
+  --red-text: #ef4444;
+}
+
+/* Global Component Classes */
+.btn-primary {
+  background-color: var(--primary-accent);
+  color: white;
+  border: none;
+  padding: 0.625rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  &:hover { background-color: var(--primary-hover); transform: translateY(-1px); }
+  &:active { transform: translateY(0); }
+}
+
+.btn-outline {
+  background-color: white;
+  color: var(--text-muted);
+  border: 1px solid var(--border-medium);
+  padding: 0.625rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  &:hover { background-color: #f9fafb; color: var(--text-main); border-color: #d1d5db; }
+}
+
+.card-base {
+  background: var(--bg-secondary);
+  border: var(--border-thin);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  transition: all 0.2s;
+  &:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }
+}
+
+.input-base {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  outline: none;
+  background: var(--input-bg);
+  transition: border-color 0.2s;
+  &:focus { border-color: var(--input-focus); }
+}

@@ -1,0 +1,156 @@
+<div class="comm-container">
+  <header class="page-header">
+    <h1>Central de Comunicação</h1>
+    <p>Envie mensagens para responsáveis e coordenação</p>
+  </header>
+
+  <div class="comm-grid">
+    <!-- Message Composer Column -->
+    <main class="main-column">
+      <section class="card message-card">
+        <div class="card-header">
+          <span class="icon">💬</span>
+          <h2>Nova Mensagem</h2>
+        </div>
+
+        <div class="form-body">
+          <!-- Channel Selection -->
+          <div class="form-group">
+            <label>Canal</label>
+            <div class="channel-grid">
+              <button 
+                class="channel-btn whatsapp" 
+                [class.active]="selectedChannel() === 'whatsapp'"
+                (click)="selectedChannel.set('whatsapp')">
+                <span class="icon">📱</span>
+                <span class="label">WhatsApp</span>
+              </button>
+              <button 
+                class="channel-btn coord" 
+                [class.active]="selectedChannel() === 'coord'"
+                (click)="selectedChannel.set('coord')">
+                <span class="icon">👥</span>
+                <span class="label">Coordenação</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Class Selection (Batch) -->
+          <div class="form-group" *ngIf="selectedChannel() === 'whatsapp'">
+            <label>Turmas (Envio em Lote)</label>
+            <div class="selection-box">
+              <div class="selection-item" *ngFor="let turma of turmas()" (click)="toggleTurma(turma.id)">
+                <input type="checkbox" [checked]="turma.selected" (click)="$event.stopPropagation()">
+                <span class="name">{{ turma.name }}</span>
+              </div>
+            </div>
+            <p class="selection-count" *ngIf="selectedClassesCount() > 0">
+              {{ selectedClassesCount() }} {{ selectedClassesCount() === 1 ? 'turma selecionada' : 'turmas selecionadas' }}
+            </p>
+          </div>
+
+          <!-- Student Selection -->
+          <div class="form-group" *ngIf="selectedChannel() === 'whatsapp'">
+            <div class="label-row">
+              <label>Alunos Específicos (Opcional)</label>
+              <button class="btn-text" (click)="toggleAllStudents()">
+                {{ allStudentsSelected() ? 'Desmarcar todos' : 'Selecionar todos' }}
+              </button>
+            </div>
+            <div class="selection-box students">
+              <div class="selection-item" *ngFor="let student of students()" (click)="toggleStudent(student.id)">
+                <input type="checkbox" [checked]="student.selected" (click)="$event.stopPropagation()">
+                <div class="student-info">
+                  <span class="name">{{ student.name }}</span>
+                  <span class="badge info">{{ student.grade }}</span>
+                </div>
+              </div>
+            </div>
+            <!-- Selected Badges -->
+            <div class="selected-badges" *ngIf="selectedCount() > 0">
+              <span class="badge info" *ngFor="let s of selectedStudents()">
+                {{ s.name }}
+                <button class="remove" (click)="toggleStudent(s.id); $event.stopPropagation()">✕</button>
+              </span>
+            </div>
+          </div>
+
+          <!-- Templates -->
+          <div class="form-group">
+            <label>Template Rápido (opcional)</label>
+            <div class="templates-grid">
+              <button 
+                class="template-btn" 
+                *ngFor="let temp of filteredTemplates()"
+                [class.active]="selectedTemplate() === temp.id"
+                (click)="applyTemplate(temp)">
+                <span class="icon">📄</span>
+                <span class="title">{{ temp.name }}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Message Textarea -->
+          <div class="form-group">
+            <label>Mensagem</label>
+            <textarea 
+              [(ngModel)]="messageText" 
+              placeholder="Digite sua mensagem aqui..."
+              rows="8"></textarea>
+            <div class="textarea-footer">
+              <span class="hint">💡 Dica: Use [ALUNO], [CONQUISTA], [SITUAÇÃO] para personalizar</span>
+              <button class="btn-text" (click)="togglePreview()">
+                {{ showPreview() ? 'Ocultar' : 'Mostrar' }} Preview
+              </button>
+            </div>
+          </div>
+
+          <!-- Send Action -->
+          <button 
+            class="btn-primary btn-large full-width" 
+            [disabled]="!canSend()"
+            [ngClass]="selectedChannel() === 'coord' ? 'coord-theme' : 'wa-theme'">
+            <span class="icon">✈️</span>
+            Enviar para {{ recipientText() }}
+          </button>
+
+          <button class="btn-outline full-width mt-4">
+            <span class="icon">📱</span> Ver Exemplos
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Preview Column -->
+    <aside class="side-column" *ngIf="showPreview()">
+      <div class="sticky-content">
+        <section class="card preview-card">
+          <div class="card-header-simple">
+            <h3>Preview em Tempo Real</h3>
+            <span class="badge success">WhatsApp</span>
+          </div>
+
+          <div class="preview-viewport">
+            <app-whatsapp-preview 
+              *ngIf="messageText()" 
+              [message]="messageText()"></app-whatsapp-preview>
+            <div class="empty-preview" *ngIf="!messageText()">
+              <span class="icon">📱</span>
+              <p>Digite uma mensagem para ver o preview</p>
+            </div>
+          </div>
+
+          <div class="smart-box">
+            <h4>✨ Envio Inteligente</h4>
+            <ul class="smart-list">
+              <li>• Personalização automática por aluno</li>
+              <li>• Envio em lote sem spam</li>
+              <li>• Confirmação de entrega</li>
+              <li>• Histórico completo salvo</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+</div>

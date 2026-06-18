@@ -1,0 +1,138 @@
+<div class="planner-container">
+  <header class="page-header">
+    <h1>Criador de Plano de Aula Adaptado</h1>
+    <p>Use IA para gerar planos de aula inclusivos em segundos</p>
+  </header>
+
+  <div class="planner-grid">
+    <!-- Main Column -->
+    <main class="main-column">
+      <section class="card generator-card">
+        <div class="card-header">
+          <span class="icon">🪄</span>
+          <h2>Gerar Novo Plano</h2>
+        </div>
+
+        <form [formGroup]="plannerForm" (ngSubmit)="generatePlan()" class="generator-form">
+          <div class="form-group">
+            <label>Tema da Aula</label>
+            <input type="text" formControlName="theme" placeholder="Ex: Sistema Solar, Frações, Verbos...">
+          </div>
+
+          <div class="form-group">
+            <label>Série</label>
+            <select formControlName="series">
+              <option value="1º Ano">1º Ano</option>
+              <option value="2º Ano">2º Ano</option>
+              <option value="3º Ano">3º Ano</option>
+              <option value="4º Ano">4º Ano</option>
+              <option value="5º Ano">5º Ano</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Disciplina</label>
+            <select formControlName="discipline">
+              <option value="Matemática">Matemática</option>
+              <option value="Português">Português</option>
+              <option value="Ciências">Ciências</option>
+              <option value="História">História</option>
+              <option value="Geografia">Geografia</option>
+            </select>
+          </div>
+
+          <div class="nee-profiles" formGroupName="neeProfiles">
+            <label>Perfis NEE na Turma</label>
+            <div class="profiles-grid">
+              <div class="profile-checkbox" [class.active]="plannerForm.get('neeProfiles.tea')?.value">
+                <input type="checkbox" formControlName="tea" id="tea">
+                <label for="tea">TEA <span class="badge info">2</span></label>
+              </div>
+              <div class="profile-checkbox" [class.active]="plannerForm.get('neeProfiles.tdah')?.value">
+                <input type="checkbox" formControlName="tdah" id="tdah">
+                <label for="tdah">TDAH <span class="badge info">1</span></label>
+              </div>
+              <div class="profile-checkbox" [class.active]="plannerForm.get('neeProfiles.dislexia')?.value">
+                <input type="checkbox" formControlName="dislexia" id="dislexia">
+                <label for="dislexia">Dislexia <span class="badge info">1</span></label>
+              </div>
+              <div class="profile-checkbox" [class.active]="plannerForm.get('neeProfiles.altasHabilidades')?.value">
+                <input type="checkbox" formControlName="altasHabilidades" id="ah">
+                <label for="ah">Altas Hab. <span class="badge info">1</span></label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary full-width" [disabled]="isGenerating() || !plannerForm.valid">
+            <span class="icon" [class.rotating]="isGenerating()">✨</span>
+            {{ isGenerating() ? 'Gerando com IA...' : 'Gerar Plano Adaptado' }}
+          </button>
+        </form>
+      </section>
+
+      <!-- Plano Gerado -->
+      <section class="card result-card" *ngIf="planGenerated()">
+        <header class="result-header">
+          <h2>Plano de Aula: {{ plannerForm.get('theme')?.value }}</h2>
+          <div class="header-actions">
+            <button class="btn-outline">📥 Exportar</button>
+            <button class="btn-primary">💾 Salvar</button>
+          </div>
+        </header>
+
+        <div class="result-body">
+          <div class="base-plan-section">
+            <h3>📋 Plano Base</h3>
+            <div class="base-content">
+              <p><strong>Objetivo:</strong> {{ generatedData().base.objective }}</p>
+              <p><strong>Duração:</strong> {{ generatedData().base.duration }}</p>
+              <p><strong>Materiais:</strong> {{ generatedData().base.materials }}</p>
+            </div>
+          </div>
+
+          <div class="adapted-versions-section">
+            <h3>🎯 Versões Adaptadas</h3>
+            <div class="adaptations-grid">
+              <div class="adaptation-card" *ngFor="let adapt of generatedData().adaptations">
+                <div class="card-header-mini">
+                  <span class="badge info">{{ adapt.type }}</span>
+                  <span class="student-count">{{ adapt.students }} aluno(s)</span>
+                </div>
+                <ul class="adaptation-list">
+                  <li *ngFor="let item of adapt.items">✓ {{ item }}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-footer">
+          <p>✨ Este plano foi adaptado automaticamente considerando os alunos NEE da sua turma</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sidebar Column -->
+    <aside class="side-column">
+      <section class="card saved-plans-card">
+        <div class="card-header">
+          <span class="icon">📖</span>
+          <h3>Planos Salvos</h3>
+        </div>
+        <div class="saved-list">
+          <div class="saved-item" *ngFor="let plan of savedPlans()">
+            <p class="title">{{ plan.title }}</p>
+            <p class="meta">{{ plan.discipline }} • {{ plan.series }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card ai-tips-card">
+        <h3>💡 Dicas da IA</h3>
+        <ul class="tips-list">
+          <li *ngFor="let tip of aiTips()">{{ tip }}</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</div>

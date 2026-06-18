@@ -1,0 +1,122 @@
+<div class="library-container">
+  <header class="page-header">
+    <div class="header-left">
+      <h1>Biblioteca de Planos de Aula</h1>
+      <p>Organize, reutilize e compartilhe planos adaptados</p>
+    </div>
+    <button class="btn-primary" (click)="goToPlanner()">
+      <span class="icon">+</span> Criar Novo Plano
+    </button>
+  </header>
+
+  <!-- Metrics Stats -->
+  <section class="metrics-grid">
+    <div class="metric-card" *ngFor="let m of metrics()" [ngClass]="m.color">
+      <div class="metric-info">
+        <span class="label">{{ m.label }}</span>
+        <span class="value">{{ m.value }}</span>
+      </div>
+      <span class="icon">{{ m.icon }}</span>
+    </div>
+  </section>
+
+  <div class="library-grid">
+    <!-- Sidebar Filters -->
+    <aside class="filters-sidebar">
+      <div class="card filters-card">
+        <div class="sidebar-header">
+          <span class="icon">🔍</span>
+          <h3>Filtros</h3>
+        </div>
+        
+        <div class="filter-group">
+          <label>Disciplina</label>
+          <select [(ngModel)]="selectedDiscipline">
+            <option value="Todas">Todas</option>
+            <option *ngFor="let s of subjects" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Série</label>
+          <select [(ngModel)]="selectedSeries">
+            <option value="Todas">Todas</option>
+            <option *ngFor="let g of grades" [value]="g">{{ g }}</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Tags</label>
+          <div class="tags-container">
+            <div class="tag-checkbox" *ngFor="let tag of allTags">
+              <input type="checkbox" [id]="tag" (change)="toggleTag(tag)" [checked]="selectedTags().includes(tag)">
+              <label [for]="tag">{{ tag }}</label>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-clear" (click)="clearFilters()" *ngIf="hasActiveFilters()">
+          Limpar Filtros
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="search-section">
+        <div class="search-box">
+          <span class="icon">🔍</span>
+          <input type="text" placeholder="Buscar planos por título ou descrição..." [(ngModel)]="searchText">
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span>{{ filteredPlans().length }} {{ filteredPlans().length === 1 ? 'plano encontrado' : 'planos encontrados' }}</span>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan-card card" *ngFor="let plan of filteredPlans()">
+          <div class="card-top">
+            <div class="meta-row">
+              <span class="badge info">{{ plan.subject }}</span>
+              <span class="badge outline">{{ plan.grade }}</span>
+              <span class="star-icon" *ngIf="plan.favorite">⭐</span>
+            </div>
+            <button class="btn-favorite" (click)="toggleFavorite(plan)" [class.active]="plan.favorite">
+              {{ plan.favorite ? '★' : '☆' }}
+            </button>
+          </div>
+
+          <div class="card-main">
+            <h3>{{ plan.title }}</h3>
+            <p class="description">{{ plan.description }}</p>
+
+            <div class="tags-row">
+              <span class="simple-tag" *ngFor="let tag of plan.tags">{{ tag }}</span>
+            </div>
+
+            <div class="adaptation-preview">
+              <p class="label">Adaptado para:</p>
+              <div class="adapt-badges">
+                <span class="badge success" *ngFor="let adapt of plan.adaptations">{{ adapt }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="author-meta">
+              <span>Por {{ plan.author }}</span>
+              <span class="dot">•</span>
+              <span>{{ plan.createdAt }}</span>
+            </div>
+            <div class="card-actions">
+              <button class="action-btn" title="Editar"><span class="icon">✏️</span></button>
+              <button class="action-btn wa" title="Enviar via WhatsApp"><span class="icon">💬</span></button>
+              <button class="action-btn" title="Baixar"><span class="icon">📥</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
